@@ -1,50 +1,61 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+Sync Impact Report
+- Version change: (unfilled template) → 1.0.0
+- Modified principles: none (initial ratification)
+- Added sections: Core Principles I–V, Technology & Security Constraints,
+  Development Workflow, Governance
+- Removed sections: none
+- Follow-up TODOs: none
+-->
+# TodoApp Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Clear Code, Albanian Comments
+Code MUST be readable and simple. Comments MUST be written in Albanian, short, and only where
+the meaning is not obvious. Identifiers (classes, methods, variables) MUST be in English
+(PascalCase / camelCase); user-facing text MUST be in Albanian.
+Rationale: keeps the codebase consistent and approachable for the team.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### II. Tests for Every New Function (NON-NEGOTIABLE)
+Every new function or behavior MUST ship with xUnit tests in the same change. A change that
+adds logic without tests MUST NOT be merged.
+Rationale: tests protect behavior as the app grows.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### III. No Secrets in the Repository
+Passwords, keys, tokens and connection secrets MUST NOT appear in source code, config files or
+repository history. Secrets MUST come from environment variables or a user-secrets store.
+Rationale: leaked secrets are costly and hard to revoke from git history.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### IV. Server-Side Validation
+All input MUST be validated on the server (model validation and `ModelState.IsValid`), even if
+client-side validation exists. POST actions MUST use `ValidateAntiForgeryToken` and bind only
+the required fields via `[Bind(...)]`.
+Rationale: client-side checks can be bypassed.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### V. Changes via Branch and Pull Request
+Changes MUST be made on a branch and merged through a Pull Request. Direct commits to `main`
+MUST NOT be made.
+Rationale: enables review and keeps `main` stable.
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+## Technology & Security Constraints
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+- ASP.NET Core 10 MVC (no Razor Pages, no Blazor), C# with nullable enabled.
+- SQLite via Entity Framework Core; no authentication in this version.
+- Controllers MUST use `async/await`.
+- New NuGet packages MUST NOT be added without stating the reason.
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+## Development Workflow
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+- Run `dotnet build` and `dotnet test` after significant changes; both MUST pass before a PR
+  is opened.
+- Each PR MUST be reviewed against this constitution before merge.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+This constitution supersedes other practices. Amendments require a documented change, a PR,
+and a version bump following semantic versioning (MAJOR: principle removal/redefinition;
+MINOR: new or materially expanded principle; PATCH: wording clarifications). Compliance MUST be
+checked in every PR review.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.0.0 | **Ratified**: 2026-12-09 | **Last Amended**: 2026-12-09
