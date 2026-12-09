@@ -1,0 +1,14 @@
+@model TodoApp.Models.TodoItem
+@{
+    ViewData["Title"] = "Fshi detyrën";
+}
+
+<h1 class="h3">Fshi detyrën</h1>
+<div class="alert alert-danger">
+    Je i sigurt që do ta fshish detyrën <strong>@Model.Title</strong>? Veprimi nuk kthehet mbrapsht.
+</div>
+
+<form asp-action="Delete" asp-route-id="@Model.Id" method="post">
+    <button class="btn btn-danger">Po, fshije</button>
+    <a asp-action="Index" class="btn btn-link">Anulo</a>
+</form>

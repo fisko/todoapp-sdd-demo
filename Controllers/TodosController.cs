@@ -1,13 +1,23 @@
+using System.Security.Claims;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using TodoApp.Data;
 using TodoApp.Models;
+using TodoApp.Services;
 
 namespace TodoApp.Controllers;
 
-public class TodosController(AppDbContext db) : Controller
+[Authorize]
+public class TodosController(AppDbContext db, TodoAuthorization auth) : Controller
 {
-    // GET /Todos : lista; ato që nuk janë kryer shfaqen të parat
+    private string? CurrentUserId => User.FindFirstValue(ClaimTypes.NameIdentifier);
+
+    private bool CanModify(TodoItem item) =>
+        auth.CanModify(item.OwnerId, CurrentUserId, User.IsInRole(TodoAuthorization.AdminRole));
+
+    // GET /Todos : lista publike; ato që nuk janë kryer shfaqen të parat
+    [AllowAnonymous]
     public async Task<IActionResult> Index()
     {
         var items = await db.Todos
@@ -20,12 +30,13 @@ public class TodosController(AppDbContext db) : Controller
     // GET /Todos/Create : forma e zbrazët
     public IActionResult Create() => View();
 
-    // POST /Todos/Create : ruan detyrën e re (Bind kufizon fushat që pranohen nga forma)
+    // POST /Todos/Create : ruan detyrën e re me pronarin; Bind kufizon fushat nga forma
     [HttpPost, ValidateAntiForgeryToken]
     public async Task<IActionResult> Create([Bind("Title,Notes")] TodoItem item)
     {
         if (!ModelState.IsValid) return View(item);
 
+        item.OwnerId = CurrentUserId;
         db.Todos.Add(item);
         await db.SaveChangesAsync();
         return RedirectToAction(nameof(Index));
@@ -35,7 +46,8 @@ public class TodosController(AppDbContext db) : Controller
     public async Task<IActionResult> Edit(int id)
     {
         var item = await db.Todos.FindAsync(id);
-        return item is null ? NotFound() : View(item);
+        if (item is null) return NotFound();
+        return CanModify(item) ? View(item) : Forbid();
     }
 
     // POST /Todos/Edit/5
@@ -44,6 +56,7 @@ public class TodosController(AppDbContext db) : Controller
     {
         var item = await db.Todos.FindAsync(id);
         if (item is null) return NotFound();
+        if (!CanModify(item)) return Forbid();
         if (!ModelState.IsValid) return View(item);
 
         item.Title = input.Title;
@@ -58,22 +71,32 @@ public class TodosController(AppDbContext db) : Controller
     {
         var item = await db.Todos.FindAsync(id);
         if (item is null) return NotFound();
+        if (!CanModify(item)) return Forbid();
 
         item.IsDone = !item.IsDone;
         await db.SaveChangesAsync();
         return RedirectToAction(nameof(Index));
     }
 
-    // POST /Todos/Delete/5
-    [HttpPost, ValidateAntiForgeryToken]
+    // GET /Todos/Delete/5 : faqe konfirmimi
+    [HttpGet]
     public async Task<IActionResult> Delete(int id)
     {
         var item = await db.Todos.FindAsync(id);
-        if (item is not null)
-        {
-            db.Todos.Remove(item);
-            await db.SaveChangesAsync();
-        }
+        if (item is null) return NotFound();
+        return CanModify(item) ? View(item) : Forbid();
+    }
+
+    // POST /Todos/Delete/5 : fshirje e përhershme
+    [HttpPost, ActionName("Delete"), ValidateAntiForgeryToken]
+    public async Task<IActionResult> DeleteConfirmed(int id)
+    {
+        var item = await db.Todos.FindAsync(id);
+        if (item is null) return NotFound();
+        if (!CanModify(item)) return Forbid();
+
+        db.Todos.Remove(item);
+        await db.SaveChangesAsync();
         return RedirectToAction(nameof(Index));
     }
 }

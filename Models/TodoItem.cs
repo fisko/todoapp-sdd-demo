@@ -17,4 +17,9 @@ public class TodoItem
     public bool IsDone { get; set; }
 
     public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
+
+    // Kush e ka krijuar; bosh për rekordet pa pronar
+    public string? OwnerId { get; set; }
+
+    public ApplicationUser? Owner { get; set; }
 }

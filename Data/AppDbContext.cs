@@ -1,10 +1,22 @@
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 using TodoApp.Models;
 
 namespace TodoApp.Data;
 
-// DbContext = "ura" mes kodit C# dhe bazës së të dhënave (këtu SQLite, një skedar todo.db).
-public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(options)
+public class AppDbContext(DbContextOptions<AppDbContext> options) : IdentityDbContext<ApplicationUser>(options)
 {
     public DbSet<TodoItem> Todos => Set<TodoItem>();
+
+    protected override void OnModelCreating(ModelBuilder builder)
+    {
+        base.OnModelCreating(builder);
+
+        // Fshirja e përdoruesit nuk fshin rekordet; ato mbeten pa pronar
+        builder.Entity<TodoItem>()
+            .HasOne(t => t.Owner)
+            .WithMany()
+            .HasForeignKey(t => t.OwnerId)
+            .OnDelete(DeleteBehavior.SetNull);
+    }
 }

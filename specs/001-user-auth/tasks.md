@@ -12,22 +12,22 @@
 
 ## Phase 1: Setup
 
-- [ ] T001 Shto paketën `Microsoft.AspNetCore.Identity.EntityFrameworkCore` 10.0.* te `TodoApp.csproj` dhe përjashto `tests\**` nga kompilimi (`<Compile Remove="tests\**" />`, po ashtu `Content`/`EmbeddedResource`/`None`)
-- [ ] T002 Krijo projektin xUnit `tests/TodoApp.Tests/TodoApp.Tests.csproj` (net10.0, `Microsoft.NET.Test.Sdk`, `xunit`, `xunit.runner.visualstudio`, referencë te `TodoApp.csproj`)
-- [ ] T003 Fshi `todo.db` lokale dhe shto `todo.db*` te `.gitignore` nëse mungon; nis `dotnet user-secrets init` te `TodoApp.csproj`
+- [X] T001 Shto paketën `Microsoft.AspNetCore.Identity.EntityFrameworkCore` 10.0.* te `TodoApp.csproj` dhe përjashto `tests\**` nga kompilimi (`<Compile Remove="tests\**" />`, po ashtu `Content`/`EmbeddedResource`/`None`)
+- [X] T002 Krijo projektin xUnit `tests/TodoApp.Tests/TodoApp.Tests.csproj` (net10.0, `Microsoft.NET.Test.Sdk`, `xunit`, `xunit.runner.visualstudio`, referencë te `TodoApp.csproj`)
+- [X] T003 Fshi `todo.db` lokale dhe shto `todo.db*` te `.gitignore` nëse mungon; nis `dotnet user-secrets init` te `TodoApp.csproj`
 
 ---
 
 ## Phase 2: Foundational (bllokon të gjitha histori)
 
-- [ ] T004 [P] Krijo `Models/ApplicationUser.cs` (trashëgon `IdentityUser`)
-- [ ] T005 [P] Krijo `Services/TodoAuthorization.cs` me `CanModify(string? ownerId, string? userId, bool isAdmin)` (admin → po; pronar i njëjtë → po; pa pronar ose anonim → jo)
-- [ ] T006 Shto te `Models/TodoItem.cs` fushat `OwnerId` (string?) dhe `Owner` (navigim, `ApplicationUser?`)
-- [ ] T007 Ndrysho `Data/AppDbContext.cs` në `IdentityDbContext<ApplicationUser>`; konfiguro FK `Todos.OwnerId` me `OnDelete(SetNull)`
-- [ ] T008 Ndrysho `Program.cs`: `AddIdentity<ApplicationUser, IdentityRole>` (fjalëkalim min. 8 pa kërkesa tjera, email unik, lockout 5 përpjekje/5 min), cookie (`LoginPath=/Account/Login`, `AccessDeniedPath=/Account/AccessDenied`, 8 orë sliding, HttpOnly, `SecurePolicy=SameAsRequest`), `IdentityErrorDescriber` shqip (T030), `UseAuthentication()` para `UseAuthorization()`, regjistro `TodoAuthorization`
-- [ ] T030 [P] Krijo `Services/AlbanianIdentityErrorDescriber.cs` (trashëgon `IdentityErrorDescriber`) me mesazhe në shqip për email të dyfishtë, fjalëkalim të shkurtër, emër përdoruesi të pavlefshëm dhe lockout; përdore te T008 me `.AddErrorDescriber<...>()`
-- [ ] T031 [P] Teste te `tests/TodoApp.Tests/IdentityConfigurationTests.cs`: ndërto `ServiceCollection` si te `Program.cs` dhe verifiko lockout 5 përpjekje/5 min, fjalëkalim min. 8 pa kërkesa tjera, email unik, cookie 8 orë sliding, `AccessDeniedPath`, dhe mesazhet shqip të `AlbanianIdentityErrorDescriber`
-- [ ] T009 [P] Teste te `tests/TodoApp.Tests/TodoAuthorizationTests.cs`: pronar, jo-pronar, admin, rekord pa pronar, anonim
+- [X] T004 [P] Krijo `Models/ApplicationUser.cs` (trashëgon `IdentityUser`)
+- [X] T005 [P] Krijo `Services/TodoAuthorization.cs` me `CanModify(string? ownerId, string? userId, bool isAdmin)` (admin → po; pronar i njëjtë → po; pa pronar ose anonim → jo)
+- [X] T006 Shto te `Models/TodoItem.cs` fushat `OwnerId` (string?) dhe `Owner` (navigim, `ApplicationUser?`)
+- [X] T007 Ndrysho `Data/AppDbContext.cs` në `IdentityDbContext<ApplicationUser>`; konfiguro FK `Todos.OwnerId` me `OnDelete(SetNull)`
+- [X] T008 Ndrysho `Program.cs`: `AddIdentity<ApplicationUser, IdentityRole>` (fjalëkalim min. 8 pa kërkesa tjera, email unik, lockout 5 përpjekje/5 min), cookie (`LoginPath=/Account/Login`, `AccessDeniedPath=/Account/AccessDenied`, 8 orë sliding, HttpOnly, `SecurePolicy=SameAsRequest`), `IdentityErrorDescriber` shqip (T030), `UseAuthentication()` para `UseAuthorization()`, regjistro `TodoAuthorization`
+- [X] T030 [P] Krijo `Services/AlbanianIdentityErrorDescriber.cs` (trashëgon `IdentityErrorDescriber`) me mesazhe në shqip për email të dyfishtë, fjalëkalim të shkurtër, emër përdoruesi të pavlefshëm dhe lockout; përdore te T008 me `.AddErrorDescriber<...>()`
+- [X] T031 [P] Teste te `tests/TodoApp.Tests/IdentityConfigurationTests.cs`: ndërto `ServiceCollection` si te `Program.cs` dhe verifiko lockout 5 përpjekje/5 min, fjalëkalim min. 8 pa kërkesa tjera, email unik, cookie 8 orë sliding, `AccessDeniedPath`, dhe mesazhet shqip të `AlbanianIdentityErrorDescriber`
+- [X] T009 [P] Teste te `tests/TodoApp.Tests/TodoAuthorizationTests.cs`: pronar, jo-pronar, admin, rekord pa pronar, anonim
 
 **Checkpoint**: baza ndërtohet (`dotnet build`), `CanModify` testohet.
 
@@ -38,9 +38,9 @@
 **Goal**: Lista publike; ndryshimet kërkojnë hyrje.
 **Independent Test**: Pa u kyçur, `/Todos` shfaqet pa butona; `/Todos/Create` ridrejton te hyrja.
 
-- [ ] T010 [US1] Shto `[Authorize]` në klasën `Controllers/TodosController.cs` dhe `[AllowAnonymous]` te `Index`
-- [ ] T011 [US1] Përditëso `Views/Todos/Index.cshtml`: butonat Krijo/Ndrysho/Fshi/Toggle shfaqen vetëm kur përdoruesi është i kyçur dhe `CanModify` (injekto `TodoAuthorization`); mesazhe në shqip
-- [ ] T012 [US1] Ndërto dhe verifiko me `dotnet build`
+- [X] T010 [US1] Shto `[Authorize]` në klasën `Controllers/TodosController.cs` dhe `[AllowAnonymous]` te `Index`
+- [X] T011 [US1] Përditëso `Views/Todos/Index.cshtml`: butonat Krijo/Ndrysho/Fshi/Toggle shfaqen vetëm kur përdoruesi është i kyçur dhe `CanModify` (injekto `TodoAuthorization`); mesazhe në shqip
+- [X] T012 [US1] Ndërto dhe verifiko me `dotnet build`
 
 ---
 
@@ -49,11 +49,11 @@
 **Goal**: Regjistrim, hyrje dhe dalje funksionale me rregullat e spec-ut.
 **Independent Test**: Regjistro, dil, hyr; email i dyfishtë dhe fjalëkalim i shkurtër refuzohen; 5 dështime bllokojnë 5 min.
 
-- [ ] T013 [P] [US2] Krijo `Models/AccountViewModels.cs` me `RegisterViewModel` (Email, Password min 8, ConfirmPassword) dhe `LoginViewModel` (Email, Password) me mesazhe validimi në shqip
-- [ ] T014 [US2] Krijo `Controllers/AccountController.cs`: `Register` (rol `User`, hyrje menjëherë), `Login` (`lockoutOnFailure: true`, mesazh i përgjithshëm, `returnUrl` vetëm lokal), `Logout` (POST), `AccessDenied` (GET, kthen View me status 403); çdo POST me `ValidateAntiForgeryToken`
-- [ ] T015 [P] [US2] Krijo `Views/Account/Register.cshtml`, `Views/Account/Login.cshtml` dhe `Views/Account/AccessDenied.cshtml` në shqip
-- [ ] T016 [US2] Përditëso `Views/Shared/_Layout.cshtml`: lidhjet Hyr/Regjistrohu për vizitorët, emaili dhe butoni Dil (POST me token) për të kyçurit
-- [ ] T017 [US2] Teste te `tests/TodoApp.Tests/AccountControllerTests.cs` (SQLite in-memory, `ServiceCollection` reale, pa paketë mocking): regjistrimi krijon përdorues me rolin `User`; email i dyfishtë refuzohet me mesazh shqip; hyrje e gabuar nuk zbulon fushën; `returnUrl` i jashtëm injorohet; `AccessDenied` kthen status 403
+- [X] T013 [P] [US2] Krijo `Models/AccountViewModels.cs` me `RegisterViewModel` (Email, Password min 8, ConfirmPassword) dhe `LoginViewModel` (Email, Password) me mesazhe validimi në shqip
+- [X] T014 [US2] Krijo `Controllers/AccountController.cs`: `Register` (rol `User`, hyrje menjëherë), `Login` (`lockoutOnFailure: true`, mesazh i përgjithshëm, `returnUrl` vetëm lokal), `Logout` (POST), `AccessDenied` (GET, kthen View me status 403); çdo POST me `ValidateAntiForgeryToken`
+- [X] T015 [P] [US2] Krijo `Views/Account/Register.cshtml`, `Views/Account/Login.cshtml` dhe `Views/Account/AccessDenied.cshtml` në shqip
+- [X] T016 [US2] Përditëso `Views/Shared/_Layout.cshtml`: lidhjet Hyr/Regjistrohu për vizitorët, emaili dhe butoni Dil (POST me token) për të kyçurit
+- [X] T017 [US2] Teste te `tests/TodoApp.Tests/AccountControllerTests.cs` (SQLite in-memory, `ServiceCollection` reale, pa paketë mocking): regjistrimi krijon përdorues me rolin `User`; email i dyfishtë refuzohet me mesazh shqip; hyrje e gabuar nuk zbulon fushën; `returnUrl` i jashtëm injorohet; `AccessDenied` kthen status 403
 
 ---
 
@@ -62,10 +62,10 @@
 **Goal**: Krijim me pronar; ndryshim/fshirje vetëm të vetat; fshirje me konfirmim.
 **Independent Test**: A krijon rekord; B merr 403 te Edit/Delete të tij.
 
-- [ ] T018 [US3] Ndrysho `Create` POST te `Controllers/TodosController.cs`: vendos `OwnerId` nga përdoruesi i kyçur (kurrë nga forma, `[Bind("Title,Notes")]` mbetet)
-- [ ] T019 [US3] Ndrysho `Edit` (GET/POST) dhe `Toggle`: kthe `NotFound` nëse mungon, `Forbid()` nëse `!CanModify`
-- [ ] T020 [US3] Shto `Delete` GET (faqe konfirmimi) dhe përditëso `Delete` POST me kontroll `CanModify`; krijo `Views/Todos/Delete.cshtml` në shqip dhe ridrejto butonin Fshi te faqja e konfirmimit
-- [ ] T021 [US3] Teste te `tests/TodoApp.Tests/TodosControllerTests.cs`: Create ruan pronarin; Edit/Toggle/Delete i huaj → `ForbidResult`; i vetë → ruhet; rekord inekzistent → `NotFound`
+- [X] T018 [US3] Ndrysho `Create` POST te `Controllers/TodosController.cs`: vendos `OwnerId` nga përdoruesi i kyçur (kurrë nga forma, `[Bind("Title,Notes")]` mbetet)
+- [X] T019 [US3] Ndrysho `Edit` (GET/POST) dhe `Toggle`: kthe `NotFound` nëse mungon, `Forbid()` nëse `!CanModify`
+- [X] T020 [US3] Shto `Delete` GET (faqe konfirmimi) dhe përditëso `Delete` POST me kontroll `CanModify`; krijo `Views/Todos/Delete.cshtml` në shqip dhe ridrejto butonin Fshi te faqja e konfirmimit
+- [X] T021 [US3] Teste te `tests/TodoApp.Tests/TodosControllerTests.cs`: Create ruan pronarin; Edit/Toggle/Delete i huaj → `ForbidResult`; i vetë → ruhet; rekord inekzistent → `NotFound`
 
 ---
 
@@ -74,17 +74,17 @@
 **Goal**: Admini fillestar nga konfigurimi; ndryshon/fshin çdo rekord.
 **Independent Test**: Me `InitialAdmin:*` të dhënë, admini hyn dhe fshin rekord të tjetrit; pa to, asnjë admin.
 
-- [ ] T022 [US4] Krijo `Data/AdminSeeder.cs`: krijon rolet `Admin` e `User`; nëse `InitialAdmin:Email` dhe `InitialAdmin:Password` ekzistojnë dhe përdoruesi nuk ekziston, e krijon me rol `Admin`; përndryshe log paralajmërim; idempotent; pa vlera në kod
-- [ ] T023 [US4] Thirr `AdminSeeder` te `Program.cs` pas `EnsureCreated`
-- [ ] T024 [US4] Teste te `tests/TodoApp.Tests/AdminSeederTests.cs`: krijon admin me konfigurim; pa konfigurim nuk krijon; ekzekutim i dyfishtë nuk dyfishon; rolet ekzistojnë; regjistrimi publik nuk jep `Admin`
-- [ ] T025 [US4] Teste te `TodosControllerTests.cs`: admini ndryshon e fshin rekord të tjetrit dhe rekord pa pronar
+- [X] T022 [US4] Krijo `Data/AdminSeeder.cs`: krijon rolet `Admin` e `User`; nëse `InitialAdmin:Email` dhe `InitialAdmin:Password` ekzistojnë dhe përdoruesi nuk ekziston, e krijon me rol `Admin`; përndryshe log paralajmërim; idempotent; pa vlera në kod
+- [X] T023 [US4] Thirr `AdminSeeder` te `Program.cs` pas `EnsureCreated`
+- [X] T024 [US4] Teste te `tests/TodoApp.Tests/AdminSeederTests.cs`: krijon admin me konfigurim; pa konfigurim nuk krijon; ekzekutim i dyfishtë nuk dyfishon; rolet ekzistojnë; regjistrimi publik nuk jep `Admin`
+- [X] T025 [US4] Teste te `TodosControllerTests.cs`: admini ndryshon e fshin rekord të tjetrit dhe rekord pa pronar
 
 ---
 
 ## Phase 7: Polish
 
-- [ ] T026 [P] Verifiko që `appsettings*.json` nuk përmbajnë sekrete dhe që asnjë fjalëkalim nuk është në kod (`git grep -i password`)
-- [ ] T027 Ekzekuto `dotnet build` dhe `dotnet test`; zgjidh çdo gabim
+- [X] T026 [P] Verifiko që `appsettings*.json` nuk përmbajnë sekrete dhe që asnjë fjalëkalim nuk është në kod (`git grep -i password`)
+- [X] T027 Ekzekuto `dotnet build` dhe `dotnet test`; zgjidh çdo gabim
 - [ ] T028 Ekzekuto skenarët e [quickstart.md](./quickstart.md) dorazi (vizitor, regjistrim, pronësi, admin, lockout, pa konfigurim)
 - [ ] T029 Hap Pull Request nga dega e punës drejt `main` (jo commit direkt)
 
