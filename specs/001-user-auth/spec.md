@@ -8,6 +8,16 @@
 
 **Input**: User description: "Shto autentikim në aplikacion. Vizitorët e paregjistruar mund vetëm të shohin listën. Përdoruesit e regjistruar mund të krijojnë, ndryshojnë dhe fshijnë rekordet e tyre. Një administrator mund të ndryshojë dhe fshijë rekordet e të gjithëve. Përdoruesi mund të regjistrohet, të hyjë dhe të dalë. Çdo rekord i ri ruan kush e ka krijuar. Aplikacioni duhet të ketë një administrator fillestar, por pa fjalëkalim të shkruar në kod."
 
+## Clarifications
+
+### Session 2026-12-09
+
+- Q: Kur një përdorues i kyçur hap listën, a i sheh rekordet e të gjithëve apo vetëm të tijat? → A: Të gjithë e shohin listën e plotë; butonat ndryshim/fshirje shfaqen vetëm te rekordet e veta (administratori te të gjitha).
+- Q: Çfarë kërkesash minimale duhet të plotësojë fjalëkalimi? → A: Minimumi 8 karaktere, pa kërkesa të tjera.
+- Q: Pas sa përpjekjesh të dështuara hyrjeje dhe për sa kohë bllokohet llogaria? → A: 5 përpjekje të dështuara → bllokim 5 minuta.
+- Q: Sa kohë mbetet i kyçur përdoruesi pas hyrjes? → A: 8 orë pa aktivitet.
+- Q: Si fshihet një rekord (përhershëm, me konfirmim, apo i butë)? → A: Fshirje e përhershme, me faqe konfirmimi para saj (për të gjithë).
+
 ## User Scenarios & Testing *(mandatory)*
 
 ### User Story 1 - Vizitori shikon listën (Priority: P1)
@@ -79,21 +89,23 @@ Administratori mund të ndryshojë dhe fshijë rekordet e të gjithëve; aplikac
 
 - Rekordet ekzistuese pa krijues: trajtohen si pa pronar; vetëm administratori mund t'i ndryshojë/fshijë.
 - Përdoruesi hap adresë ndryshimi të një rekordi që nuk ekziston: faqe "nuk u gjet".
-- Fjalëkalim shumë i dobët ose fusha bosh: refuzohet me mesazh të qartë (validim edhe në server).
+- Fjalëkalim më i shkurtër se 8 karaktere ose fusha bosh: refuzohet me mesazh të qartë (validim edhe në server).
 - Seanca skadon gjatë plotësimit të formës: ridrejtim te hyrja.
-- Përpjekje të përsëritura të dështuara hyrjeje: llogaria bllokohet përkohësisht.
+- Pas 5 përpjekjesh të dështuara hyrjeje, llogaria bllokohet për 5 minuta.
 
 ## Requirements *(mandatory)*
 
 ### Functional Requirements
 
 - **FR-001**: Sistemi MUST lejojë vizitorët e paregjistruar vetëm të shohin listën e rekordeve.
-- **FR-002**: Sistemi MUST lejojë një person të regjistrohet me email dhe fjalëkalim, me email unik.
-- **FR-003**: Sistemi MUST lejojë hyrjen dhe daljen e përdoruesve.
+- **FR-001a**: Përdoruesit e kyçur MUST shohin listën e plotë; veprimet ndryshim/fshirje shfaqen vetëm te rekordet e veta (administratori: te të gjitha).
+- **FR-002**: Sistemi MUST lejojë një person të regjistrohet me email dhe fjalëkalim (minimumi 8 karaktere, pa kërkesa të tjera), me email unik.
+- **FR-003**: Sistemi MUST lejojë hyrjen dhe daljen e përdoruesve; seanca skadon pas 8 orësh pa aktivitet.
 - **FR-004**: Përdoruesit e kyçur MUST mund të krijojnë rekorde.
 - **FR-005**: Sistemi MUST ruajë për çdo rekord të ri krijuesin e tij.
 - **FR-006**: Përdoruesit MUST mund të ndryshojnë dhe fshijnë vetëm rekordet e veta.
 - **FR-007**: Administratori MUST mund të ndryshojë dhe fshijë rekordet e të gjithëve.
+- **FR-007a**: Fshirja e një rekordi MUST të jetë e përhershme dhe MUST kërkojë konfirmim në një faqe para kryerjes (për të gjithë rolet).
 - **FR-008**: Sistemi MUST zbatojë lejet në server, jo vetëm duke fshehur butona.
 - **FR-009**: Sistemi MUST ketë administrator fillestar, kredencialet e të cilit vijnë nga jashtë kodit dhe repos; asnjë fjalëkalim nuk shkruhet në kod ose konfigurim të ruajtur.
 - **FR-010**: Fjalëkalimet MUST ruhen vetëm të hash-uara, kurrë në tekst të lexueshëm.
