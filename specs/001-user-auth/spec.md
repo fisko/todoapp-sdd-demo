@@ -110,7 +110,7 @@ Administratori mund të ndryshojë dhe fshijë rekordet e të gjithëve; aplikac
 - **FR-009**: Sistemi MUST ketë administrator fillestar, kredencialet e të cilit vijnë nga jashtë kodit dhe repos; asnjë fjalëkalim nuk shkruhet në kod ose konfigurim të ruajtur.
 - **FR-010**: Fjalëkalimet MUST ruhen vetëm të hash-uara, kurrë në tekst të lexueshëm.
 - **FR-011**: Regjistrimi publik MUST krijojë vetëm përdorues të zakonshëm.
-- **FR-012**: Të gjitha hyrjet MUST validohen në server; mesazhet dhe butonat janë në shqip.
+- **FR-012**: Të gjitha hyrjet MUST validohen në server; mesazhet (përfshirë gabimet e regjistrimit dhe hyrjes) dhe butonat janë në shqip.
 - **FR-013**: Rekordet ekzistuese pa krijues MUST mbeten të dukshme dhe të menaxhueshme nga administratori.
 
 ### Key Entities
@@ -132,6 +132,6 @@ Administratori mund të ndryshojë dhe fshijë rekordet e të gjithëve; aplikac
 
 - Identifikimi bëhet me email dhe fjalëkalim; nuk ka hyrje me shërbime të jashtme.
 - Fjalëkalimi i administratorit fillestar jepet nga mjedisi (p.sh. user-secrets ose variabël mjedisi) gjatë nisjes.
-- Rekordet ekzistuese para kësaj veçorie mbeten pa krijues.
+- Rekordet ekzistuese para kësaj veçorie mbeten pa krijues kur baza ekzistuese ruhet; supozimi vlen për bazë të re, sepse skema e re krijohet nga e para dhe `todo.db` lokale e vjetër fshihet (shih plan.md).
 - Rikuperimi i fjalëkalimit, verifikimi i emailit dhe menaxhimi i roleve nga UI janë jashtë fushës.
 - Lista është publike për të gjithë vizitorët.

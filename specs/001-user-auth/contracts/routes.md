@@ -10,6 +10,7 @@
 | `/Todos/Delete/{id}` | POST | Pronari ose Admin | Fshirje e përhershme, ridrejtim te lista |
 | `/Account/Register` | GET/POST | Anonim | Fushat: `Email`, `Password`, `ConfirmPassword`; krijon rol `User`, hyn menjëherë |
 | `/Account/Login` | GET/POST | Anonim | Fushat: `Email`, `Password`, `returnUrl` (vetëm lokal); mesazh i përgjithshëm gabimi; bllokim pas 5 dështimeve për 5 min |
+| `/Account/AccessDenied` | GET | Të gjithë | Faqe në shqip me status 403 (destinacioni i `Forbid()`) |
 | `/Account/Logout` | POST | Kyçur | Del dhe ridrejton te lista |
 
 Anonim te rruga e mbrojtur → ridrejtim te `/Account/Login`. Të gjitha POST kërkojnë anti-forgery token. Tekstet në shqip.

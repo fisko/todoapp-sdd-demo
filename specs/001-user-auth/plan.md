@@ -60,7 +60,7 @@ specs/001-user-auth/
 
 ```text
 Controllers/
-├── AccountController.cs     # i ri: Register, Login, Logout
+├── AccountController.cs     # i ri: Register, Login, Logout, AccessDenied
 └── TodosController.cs       # ndryshohet: [Authorize], pronësi, Delete me konfirmim
 Data/
 ├── AppDbContext.cs          # ndryshohet: IdentityDbContext<ApplicationUser>
@@ -70,9 +70,10 @@ Models/
 ├── TodoItem.cs              # ndryshohet: OwnerId, Owner
 └── AccountViewModels.cs     # i ri: Register/Login
 Services/
-└── TodoAuthorization.cs     # i ri: logjika e pastër CanModify
+├── TodoAuthorization.cs     # i ri: logjika e pastër CanModify
+└── AlbanianIdentityErrorDescriber.cs  # i ri: mesazhet e Identity në shqip
 Views/
-├── Account/Register.cshtml, Login.cshtml   # të reja
+├── Account/Register.cshtml, Login.cshtml, AccessDenied.cshtml   # të reja
 ├── Todos/Index.cshtml, Delete.cshtml       # Index ndryshohet, Delete i ri
 └── Shared/_Layout.cshtml                    # ndryshohet: Hyr/Regjistrohu/Dil
 Program.cs                    # ndryshohet: Identity, cookie, seeder
@@ -80,7 +81,7 @@ TodoApp.csproj                # ndryshohet: paketa + përjashtim i tests\**
 tests/TodoApp.Tests/          # projekt xUnit i ri
 ```
 
-**Structure Decision**: Mbahet projekti MVC ekzistues me strukturën e tij; shtohen vetëm skedarët e nevojshëm dhe një projekt testesh i veçantë. `TodoApp.csproj` duhet të përjashtojë `tests\**` nga kompilimi.
+**Structure Decision**: Mbahet projekti MVC ekzistues me strukturën e tij; shtohen vetëm skedarët e nevojshëm dhe një projekt testesh i veçantë. `TodoApp.csproj` duhet të përjashtojë `tests\**` nga kompilimi. Baza e re krijohet me `EnsureCreated`; `todo.db` e vjetër fshihet, ndaj FR-013 vlen për bazë të re.
 
 ## Complexity Tracking
 

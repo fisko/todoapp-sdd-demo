@@ -24,7 +24,9 @@
 - [ ] T005 [P] Krijo `Services/TodoAuthorization.cs` me `CanModify(string? ownerId, string? userId, bool isAdmin)` (admin → po; pronar i njëjtë → po; pa pronar ose anonim → jo)
 - [ ] T006 Shto te `Models/TodoItem.cs` fushat `OwnerId` (string?) dhe `Owner` (navigim, `ApplicationUser?`)
 - [ ] T007 Ndrysho `Data/AppDbContext.cs` në `IdentityDbContext<ApplicationUser>`; konfiguro FK `Todos.OwnerId` me `OnDelete(SetNull)`
-- [ ] T008 Ndrysho `Program.cs`: `AddIdentity<ApplicationUser, IdentityRole>` (fjalëkalim min. 8 pa kërkesa tjera, email unik, lockout 5 përpjekje/5 min), cookie (`LoginPath=/Account/Login`, 8 orë sliding, HttpOnly, Secure), `UseAuthentication()` para `UseAuthorization()`, regjistro `TodoAuthorization`
+- [ ] T008 Ndrysho `Program.cs`: `AddIdentity<ApplicationUser, IdentityRole>` (fjalëkalim min. 8 pa kërkesa tjera, email unik, lockout 5 përpjekje/5 min), cookie (`LoginPath=/Account/Login`, `AccessDeniedPath=/Account/AccessDenied`, 8 orë sliding, HttpOnly, `SecurePolicy=SameAsRequest`), `IdentityErrorDescriber` shqip (T030), `UseAuthentication()` para `UseAuthorization()`, regjistro `TodoAuthorization`
+- [ ] T030 [P] Krijo `Services/AlbanianIdentityErrorDescriber.cs` (trashëgon `IdentityErrorDescriber`) me mesazhe në shqip për email të dyfishtë, fjalëkalim të shkurtër, emër përdoruesi të pavlefshëm dhe lockout; përdore te T008 me `.AddErrorDescriber<...>()`
+- [ ] T031 [P] Teste te `tests/TodoApp.Tests/IdentityConfigurationTests.cs`: ndërto `ServiceCollection` si te `Program.cs` dhe verifiko lockout 5 përpjekje/5 min, fjalëkalim min. 8 pa kërkesa tjera, email unik, cookie 8 orë sliding, `AccessDeniedPath`, dhe mesazhet shqip të `AlbanianIdentityErrorDescriber`
 - [ ] T009 [P] Teste te `tests/TodoApp.Tests/TodoAuthorizationTests.cs`: pronar, jo-pronar, admin, rekord pa pronar, anonim
 
 **Checkpoint**: baza ndërtohet (`dotnet build`), `CanModify` testohet.
@@ -48,10 +50,10 @@
 **Independent Test**: Regjistro, dil, hyr; email i dyfishtë dhe fjalëkalim i shkurtër refuzohen; 5 dështime bllokojnë 5 min.
 
 - [ ] T013 [P] [US2] Krijo `Models/AccountViewModels.cs` me `RegisterViewModel` (Email, Password min 8, ConfirmPassword) dhe `LoginViewModel` (Email, Password) me mesazhe validimi në shqip
-- [ ] T014 [US2] Krijo `Controllers/AccountController.cs`: `Register` (rol `User`, hyrje menjëherë), `Login` (`lockoutOnFailure: true`, mesazh i përgjithshëm, `returnUrl` vetëm lokal), `Logout` (POST); çdo POST me `ValidateAntiForgeryToken`
-- [ ] T015 [P] [US2] Krijo `Views/Account/Register.cshtml` dhe `Views/Account/Login.cshtml` në shqip
+- [ ] T014 [US2] Krijo `Controllers/AccountController.cs`: `Register` (rol `User`, hyrje menjëherë), `Login` (`lockoutOnFailure: true`, mesazh i përgjithshëm, `returnUrl` vetëm lokal), `Logout` (POST), `AccessDenied` (GET, kthen View me status 403); çdo POST me `ValidateAntiForgeryToken`
+- [ ] T015 [P] [US2] Krijo `Views/Account/Register.cshtml`, `Views/Account/Login.cshtml` dhe `Views/Account/AccessDenied.cshtml` në shqip
 - [ ] T016 [US2] Përditëso `Views/Shared/_Layout.cshtml`: lidhjet Hyr/Regjistrohu për vizitorët, emaili dhe butoni Dil (POST me token) për të kyçurit
-- [ ] T017 [US2] Teste te `tests/TodoApp.Tests/AccountControllerTests.cs` (SQLite in-memory): regjistrimi krijon përdorues me rolin `User`; email i dyfishtë refuzohet; hyrje e gabuar nuk zbulon fushën; `returnUrl` i jashtëm injorohet
+- [ ] T017 [US2] Teste te `tests/TodoApp.Tests/AccountControllerTests.cs` (SQLite in-memory, `ServiceCollection` reale, pa paketë mocking): regjistrimi krijon përdorues me rolin `User`; email i dyfishtë refuzohet me mesazh shqip; hyrje e gabuar nuk zbulon fushën; `returnUrl` i jashtëm injorohet; `AccessDenied` kthen status 403
 
 ---
 
@@ -90,13 +92,13 @@
 
 ## Dependencies & Execution Order
 
-- Phase 1 → Phase 2 → histori. Brenda Phase 2: T006 → T007 → T008.
+- Phase 1 → Phase 2 → histori. Brenda Phase 2: T006 → T007 → T030 → T008 (T031 pas T008).
 - US1 (T010–T012) varet vetëm nga Phase 2; US2 varet nga Phase 2 (T008); US3 varet nga US1 (T010) dhe US2 (hyrja për të testuar); US4 varet nga Phase 2 dhe US2.
 - Renditja e rekomanduar: US1 → US2 → US3 → US4.
 
 ## Parallel Examples
 
-- Phase 2: T004, T005 paralelisht; pastaj T009 paralel me T006–T008.
+- Phase 2: T004, T005, T030 paralelisht (T008 varet nga T030); pastaj T009 e T031 paralel me T006–T008.
 - US2: T013 dhe T015 paralelisht.
 
 ## Implementation Strategy
