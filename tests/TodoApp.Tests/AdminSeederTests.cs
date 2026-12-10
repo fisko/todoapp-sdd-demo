@@ -52,6 +52,20 @@ public class AdminSeederTests
     }
 
     [Fact]
+    public async Task ExistingRegularUser_WithAdminEmail_IsNotPromoted()
+    {
+        using var host = new TestHost(Cfg("admin@test.al", "adminpass1"));
+        var users = host.Get<UserManager<ApplicationUser>>();
+        await users.CreateAsync(new ApplicationUser { UserName = "admin@test.al", Email = "admin@test.al" }, "userpass12");
+
+        await AdminSeeder.SeedAsync(host.Provider);
+
+        var user = (await users.FindByEmailAsync("admin@test.al"))!;
+        Assert.False(await users.IsInRoleAsync(user, TodoAuthorization.AdminRole));
+        Assert.True(await users.CheckPasswordAsync(user, "userpass12"));
+    }
+
+    [Fact]
     public async Task PublicRegistration_NeverGivesAdminRole()
     {
         using var host = new TestHost(Cfg("admin@test.al", "adminpass1"));

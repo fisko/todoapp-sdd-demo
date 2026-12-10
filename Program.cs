@@ -5,7 +5,7 @@ using TodoApp.Services;
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
-builder.Services.AddControllersWithViews();
+builder.Services.AddControllersWithViews(o => o.Filters.Add<AntiforgeryFailureFilter>());
 
 // SQLite: baza është një skedar i vetëm (todo.db), pa server të veçantë.
 builder.Services.AddDbContext<AppDbContext>(o =>
@@ -31,6 +31,7 @@ if (!app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+app.UseStatusCodePagesWithReExecute("/Home/Status", "?code={0}");
 app.UseRouting();
 
 app.UseAuthentication();

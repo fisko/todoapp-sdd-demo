@@ -108,8 +108,8 @@
 
 ## Phase 8: Convergence
 
-- [ ] T032 Shto teste te `tests/TodoApp.Tests/AccessControlAttributesTests.cs` që verifikojnë me reflektim: `TodosController` ka `[Authorize]`, vetëm `Index` ka `[AllowAnonymous]`, dhe çdo POST action te `TodosController` dhe `AccountController` ka `[ValidateAntiForgeryToken]` per FR-001, FR-008, SC-002, Constitution II, IV (partial)
-- [ ] T033 Trajto skadimin e anti-forgery token gjatë plotësimit të formës: kur validimi dështon, ridrejto te `/Account/Login` në vend të 400 (p.sh. `IAntiforgeryPolicy`/`AutoValidateAntiforgeryToken` me handler ose middleware te `Program.cs`) dhe shto test per Edge Case "seanca skadon gjatë plotësimit të formës" (missing)
-- [ ] T034 Shfaq faqe "nuk u gjet" në shqip për rekord inekzistent: shto `UseStatusCodePagesWithReExecute` te `Program.cs` dhe pamje për 404 te `Views/Shared/` per Edge Case "rekord që nuk ekziston" (partial)
-- [ ] T035 Zgjero kontrollin e sekreteve te T026 për historinë e repos (`git log -S` për fjalëkalime/çelësa) per SC-004, Constitution III (partial)
-- [ ] T036 Përcakto dhe testo rastin kur `InitialAdmin:Email` ekziston si përdorues i zakonshëm te `Data/AdminSeeder.cs` (p.sh. e ngre në `Admin` ose e injoron me paralajmërim) dhe dokumento vendimin te `research.md` per FR-009 (partial)
+- [X] T032 Shto teste te `tests/TodoApp.Tests/AccessControlAttributesTests.cs` që verifikojnë me reflektim: `TodosController` ka `[Authorize]`, vetëm `Index` ka `[AllowAnonymous]`, dhe çdo POST action te `TodosController` dhe `AccountController` ka `[ValidateAntiForgeryToken]` per FR-001, FR-008, SC-002, Constitution II, IV (partial)
+- [X] T033 Trajto skadimin e anti-forgery token gjatë plotësimit të formës: kur validimi dështon, ridrejto te `/Account/Login` në vend të 400 (p.sh. `IAntiforgeryPolicy`/`AutoValidateAntiforgeryToken` me handler ose middleware te `Program.cs`) dhe shto test per Edge Case "seanca skadon gjatë plotësimit të formës" (missing)
+- [X] T034 Shfaq faqe "nuk u gjet" në shqip për rekord inekzistent: shto `UseStatusCodePagesWithReExecute` te `Program.cs` dhe pamje për 404 te `Views/Shared/` per Edge Case "rekord që nuk ekziston" (partial)
+- [X] T035 Zgjero kontrollin e sekreteve te T026 për historinë e repos (`git log -S` për fjalëkalime/çelësa) per SC-004, Constitution III (partial)
+- [X] T036 Përcakto dhe testo rastin kur `InitialAdmin:Email` ekziston si përdorues i zakonshëm te `Data/AdminSeeder.cs` (p.sh. e ngre në `Admin` ose e injoron me paralajmërim) dhe dokumento vendimin te `research.md` per FR-009 (partial)

@@ -17,7 +17,7 @@
 ## 3. Administratori fillestar
 - **Decision**: `AdminSeeder` lexon `InitialAdmin:Email` dhe `InitialAdmin:Password` nga konfigurimi. Lokalisht me `dotnet user-secrets`; në Azure App Settings (`InitialAdmin__Email`, `InitialAdmin__Password`). Nëse mungojnë, regjistrohet paralajmërim dhe nuk krijohet admin. Krijon rolet `Admin` dhe `User` nëse mungojnë; nuk ndryshon adminin ekzistues.
 - **Rationale**: Plotëson FR-009 dhe konstitucionin III. Nuk shtohet asgjë te `appsettings*.json`.
-- **Alternatives**: Fjalëkalim i paracaktuar (i ndaluar); skedar sekretesh në repo (i ndaluar).
+- Nëse përdoruesi me email-in e adminit ekziston tashmë si përdorues i zakonshëm, seeder-i NUK e ngre në `Admin` dhe nuk ndryshon fjalëkalimin; regjistron paralajmërim. Arsyeja: ngritja automatike do t'i jepte admin kujtdo që ka regjistruar paraprakisht atë email.
 
 ## 4. Autorizimi
 - **Decision**: `TodoAuthorization.CanModify(ownerId, userId, isAdmin)` — e vërtetë nëse `isAdmin`, ose nëse `ownerId` nuk është bosh dhe barabartë me `userId`. Controller-i e thërret para Edit/Delete dhe kthen `Forbid()` përndryshe. Pamjet e përdorin të njëjtën logjikë për të shfaqur butonat.
