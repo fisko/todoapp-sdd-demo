@@ -116,5 +116,5 @@
 
 ## Phase 9: Convergence
 
-- [ ] T037 Shto test te `tests/TodoApp.Tests/AccountControllerTests.cs` për `AccountController.Logout` (dal → ridrejtim te lista, përdoruesi kthehet në vizitor) per US2/AC4, FR-003, Constitution II (partial)
-- [ ] T038 Shto test te `tests/TodoApp.Tests/` për `HomeController.Status` (vendos `ViewData["Code"]` dhe kthen `ViewResult`) per Edge Case "rekord që nuk ekziston", Constitution II (partial)
+- [X] T037 Shto test te `tests/TodoApp.Tests/AccountControllerTests.cs` për `AccountController.Logout` (dal → ridrejtim te lista, përdoruesi kthehet në vizitor) per US2/AC4, FR-003, Constitution II (partial)
+- [X] T038 Shto test te `tests/TodoApp.Tests/` për `HomeController.Status` (vendos `ViewData["Code"]` dhe kthen `ViewResult`) per Edge Case "rekord që nuk ekziston", Constitution II (partial)

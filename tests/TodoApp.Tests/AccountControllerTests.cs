@@ -97,6 +97,23 @@ public class AccountControllerTests
     }
 
     [Fact]
+    public async Task Logout_ClearsAuthCookieAndRedirectsToList()
+    {
+        using var host = new TestHost();
+        var c = await CreateAsync(host);
+        await c.Register(Reg("a@b.al"));
+
+        var result = await c.Logout();
+
+        var redirect = Assert.IsType<RedirectToActionResult>(result);
+        Assert.Equal("Index", redirect.ActionName);
+        Assert.Equal("Todos", redirect.ControllerName);
+        // Cookie e hyrjes fshihet (vlerë bosh, data e skaduar)
+        var setCookie = c.Response.Headers.SetCookie.ToString();
+        Assert.Contains("expires=Thu, 01 Jan 1970", setCookie);
+    }
+
+    [Fact]
     public async Task AccessDenied_Returns403()
     {
         using var host = new TestHost();
