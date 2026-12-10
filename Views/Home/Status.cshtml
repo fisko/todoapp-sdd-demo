@@ -1,0 +1,10 @@
+@{
+    var code = (int)(ViewData["Code"] ?? 0);
+    ViewData["Title"] = code == 404 ? "Nuk u gjet" : "Gabim";
+}
+
+<h1 class="h3">@ViewData["Title"]</h1>
+<div class="alert alert-warning">
+    @(code == 404 ? "Faqja ose detyra që kërkove nuk ekziston." : "Ndodhi një gabim gjatë kërkesës.")
+</div>
+<a asp-controller="Todos" asp-action="Index" class="btn btn-link">Kthehu te lista</a>

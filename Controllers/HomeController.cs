@@ -12,4 +12,12 @@ public class HomeController : Controller
     {
         return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
     }
+
+    // Faqe në shqip për kodet e statusit pa trup (p.sh. 404); përdoret nga UseStatusCodePagesWithReExecute
+    [Route("Home/Status")]
+    public IActionResult Status(int code)
+    {
+        ViewData["Code"] = code;
+        return View();
+    }
 }

@@ -1,11 +1,18 @@
 @model List<TodoApp.Models.TodoItem>
+@inject TodoApp.Services.TodoAuthorization Auth
+@using System.Security.Claims
 @{
     ViewData["Title"] = "Detyrat";
+    var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+    var isAdmin = User.IsInRole("Admin");
 }
 
 <div class="d-flex justify-content-between align-items-center mb-3">
-    <h1 class="h3 mb-0">Detyrat e mia</h1>
-    <a asp-action="Create" class="btn btn-primary">+ Detyrë e re</a>
+    <h1 class="h3 mb-0">Detyrat</h1>
+    @if (User.Identity?.IsAuthenticated == true)
+    {
+        <a asp-action="Create" class="btn btn-primary">+ Detyrë e re</a>
+    }
 </div>
 
 @if (Model.Count == 0)
@@ -26,14 +33,14 @@ else
                 <td>@t.Notes</td>
                 <td>@t.CreatedAt.ToLocalTime().ToString("dd.MM.yyyy HH:mm")</td>
                 <td class="text-end">
-                    <form asp-action="Toggle" asp-route-id="@t.Id" method="post" class="d-inline">
-                        <button class="btn btn-sm btn-outline-success">@(t.IsDone ? "Rihap" : "Kryer")</button>
-                    </form>
-                    <a asp-action="Edit" asp-route-id="@t.Id" class="btn btn-sm btn-outline-secondary">Ndrysho</a>
-                    <form asp-action="Delete" asp-route-id="@t.Id" method="post" class="d-inline"
-                          onsubmit="return confirm('Ta fshij këtë detyrë?');">
-                        <button class="btn btn-sm btn-outline-danger">Fshij</button>
-                    </form>
+                    @if (Auth.CanModify(t.OwnerId, userId, isAdmin))
+                    {
+                        <form asp-action="Toggle" asp-route-id="@t.Id" method="post" class="d-inline">
+                            <button class="btn btn-sm btn-outline-success">@(t.IsDone ? "Rihap" : "Kryer")</button>
+                        </form>
+                        <a asp-action="Edit" asp-route-id="@t.Id" class="btn btn-sm btn-outline-secondary">Ndrysho</a>
+                        <a asp-action="Delete" asp-route-id="@t.Id" class="btn btn-sm btn-outline-danger">Fshij</a>
+                    }
                 </td>
             </tr>
         }
