@@ -113,3 +113,8 @@
 - [X] T034 Shfaq faqe "nuk u gjet" në shqip për rekord inekzistent: shto `UseStatusCodePagesWithReExecute` te `Program.cs` dhe pamje për 404 te `Views/Shared/` per Edge Case "rekord që nuk ekziston" (partial)
 - [X] T035 Zgjero kontrollin e sekreteve te T026 për historinë e repos (`git log -S` për fjalëkalime/çelësa) per SC-004, Constitution III (partial)
 - [X] T036 Përcakto dhe testo rastin kur `InitialAdmin:Email` ekziston si përdorues i zakonshëm te `Data/AdminSeeder.cs` (p.sh. e ngre në `Admin` ose e injoron me paralajmërim) dhe dokumento vendimin te `research.md` per FR-009 (partial)
+
+## Phase 9: Convergence
+
+- [ ] T037 Shto test te `tests/TodoApp.Tests/AccountControllerTests.cs` për `AccountController.Logout` (dal → ridrejtim te lista, përdoruesi kthehet në vizitor) per US2/AC4, FR-003, Constitution II (partial)
+- [ ] T038 Shto test te `tests/TodoApp.Tests/` për `HomeController.Status` (vendos `ViewData["Code"]` dhe kthen `ViewResult`) per Edge Case "rekord që nuk ekziston", Constitution II (partial)
